@@ -45,6 +45,17 @@ const tools = [
     }
   },
   {
+    name: 'get_today_date_and_day',
+    description: "Get today's date and day and based on that day and date, schedule the events",
+    input_schema: {
+      type: 'object',
+      properties: { calendarId: { 
+        type: 'string'
+    } },
+      additionalProperties: false
+    }
+  },
+  {
     name: 'create_event',
     description: 'Create an event (start/end ISO times)',
     input_schema: {

@@ -6,6 +6,24 @@ import { calendarApi, todayRange } from './googleAuth.mjs';
 
 const server = new McpServer({ name: 'gcal-mcp', version: '1.0.0' });
 
+import { DateTime } from "luxon";  // install with: npm i luxon
+
+server.registerTool("get_today_date_and_day", {
+  description: "Get the current date and day based on system clock with timezone",
+  parameters: {}
+}, async () => {
+  const tz = process.env.TIMEZONE || "UTC";
+  const now = DateTime.now().setZone(tz);
+
+  return {
+    content: [
+      {
+        type: "text",
+        text: `Today is ${now.toFormat("cccc, LLLL dd yyyy")} (${now.toFormat("ZZZZ")})`
+      }
+    ]
+  };
+});
 
 // Tool: list_calendars
 server.registerTool(
@@ -121,8 +139,14 @@ server.registerTool(
                 summary,
                 description,
                 location,
-                start: { dateTime: startISO },
-                end: { dateTime: endISO },
+                start: {
+                    dateTime: startISO,
+                    timeZone: 'Asia/Karachi'
+                },
+                end: {
+                    dateTime: endISO,
+                    timeZone: 'Asia/Karachi'
+                },
                 attendees: attendeesEmails.map(e => ({ email: e }))
             };
             const res = await calendar.events.insert({ calendarId, requestBody: event });
@@ -138,4 +162,4 @@ server.registerTool(
 const transport = new StdioServerTransport();
 await server.connect(transport).then(() => {
     console.log("✅ MCP Google Calendar server is running");
-  });
+});
