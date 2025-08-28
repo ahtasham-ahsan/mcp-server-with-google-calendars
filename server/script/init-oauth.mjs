@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import '../src/env.mjs';
 import open from 'open';
 import readline from 'node:readline/promises';
 import { google } from 'googleapis';

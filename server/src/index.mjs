@@ -1,8 +1,8 @@
+import './env.mjs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import { calendarApi, todayRange } from './googleAuth.mjs';
-import 'dotenv/config';
 
 const server = new McpServer({ name: 'gcal-mcp', version: '1.0.0' });
 
